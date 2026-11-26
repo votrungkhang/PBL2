@@ -7,7 +7,7 @@ LINKEDLISTKHACHHANGREPOSITORY::Node::Node(
     : data(std::move(khachHang)), next(nullptr) {}
 
 LINKEDLISTKHACHHANGREPOSITORY::LINKEDLISTKHACHHANGREPOSITORY()
-    : head(nullptr), tail(nullptr), soLuongKhachHang(0) {}
+    : head(nullptr), tail(nullptr) {}
 
 LINKEDLISTKHACHHANGREPOSITORY::~LINKEDLISTKHACHHANGREPOSITORY() {
     while (head != nullptr) {
@@ -32,7 +32,6 @@ bool LINKEDLISTKHACHHANGREPOSITORY::add(
         tail = newNode;
     }
 
-    ++soLuongKhachHang;
     return true;
 }
 
@@ -95,7 +94,6 @@ bool LINKEDLISTKHACHHANGREPOSITORY::remove(
             }
 
             delete current;
-            --soLuongKhachHang;
             return true;
         }
         previous = current;
@@ -113,13 +111,4 @@ LINKEDLISTKHACHHANGREPOSITORY::getAll() const {
         result.push_back(current->data.get());
     }
     return result;
-}
-
-int LINKEDLISTKHACHHANGREPOSITORY::getSoLuongKhachHang() const {
-    return soLuongKhachHang;
-}
-
-void LINKEDLISTKHACHHANGREPOSITORY::setSoLuongKhachHang(
-    const int& soLuongKhachHangMoi) {
-    soLuongKhachHang = soLuongKhachHangMoi;
 }

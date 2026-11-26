@@ -7,7 +7,7 @@ LINKEDLISTNHANVIENREPOSITORY::Node::Node(
     : data(std::move(nhanVien)), next(nullptr) {}
 
 LINKEDLISTNHANVIENREPOSITORY::LINKEDLISTNHANVIENREPOSITORY()
-    : head(nullptr), tail(nullptr), soLuongNhanVien(0) {}
+    : head(nullptr), tail(nullptr) {}
 
 LINKEDLISTNHANVIENREPOSITORY::~LINKEDLISTNHANVIENREPOSITORY() {
     while (head != nullptr) {
@@ -32,7 +32,6 @@ bool LINKEDLISTNHANVIENREPOSITORY::add(
         tail = newNode;
     }
 
-    ++soLuongNhanVien;
     return true;
 }
 
@@ -95,7 +94,6 @@ bool LINKEDLISTNHANVIENREPOSITORY::remove(
             }
 
             delete current;
-            --soLuongNhanVien;
             return true;
         }
         previous = current;
@@ -113,13 +111,4 @@ LINKEDLISTNHANVIENREPOSITORY::getAll() const {
         result.push_back(current->data.get());
     }
     return result;
-}
-
-int LINKEDLISTNHANVIENREPOSITORY::getSoLuongNhanVien() const {
-    return soLuongNhanVien;
-}
-
-void LINKEDLISTNHANVIENREPOSITORY::setSoLuongNhanVien(
-    const int& soLuongNhanVienMoi) {
-    soLuongNhanVien = soLuongNhanVienMoi;
 }

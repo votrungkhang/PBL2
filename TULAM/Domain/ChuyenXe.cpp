@@ -7,14 +7,14 @@ CHUYENXE::CHUYENXE(
     const std::string& ma_tai_xe,
     const std::string& ma_phuong_tien,
     const std::string& trang_thai,
-    IBUUKIENREPOSITORY* ds_buu_kien)
+    const std::string& ma_chuyen)
     : ngay_van_chuyen(ngay_van_chuyen),
       dia_chi_xuat_phat(dia_chi_xuat_phat),
       dia_chi_den(dia_chi_den),
       ma_tai_xe(ma_tai_xe),
       ma_phuong_tien(ma_phuong_tien),
       trang_thai(trang_thai),
-      ds_buu_kien(ds_buu_kien) {}
+      ma_chuyen(ma_chuyen) {}
 
 const std::string& CHUYENXE::GetNgayVanChuyen() const {
     return ngay_van_chuyen;
@@ -67,11 +67,19 @@ void CHUYENXE::SetTrangThai(const std::string& trangThaiMoi) {
     trang_thai = trangThaiMoi;
 }
 
-IBUUKIENREPOSITORY* CHUYENXE::GetDsBuuKien() const {
+const std::string& CHUYENXE::GetMaChuyen() const {
+    return ma_chuyen;
+}
+
+void CHUYENXE::SetMaChuyen(const std::string& maChuyenMoi) {
+    ma_chuyen = maChuyenMoi;
+}
+
+const std::vector<const BUUKIEN*>& CHUYENXE::GetDsBuuKien() const {
     return ds_buu_kien;
 }
 
 void CHUYENXE::SetDsBuuKien(
-    IBUUKIENREPOSITORY& dsBuuKienMoi) {
-    ds_buu_kien = &dsBuuKienMoi;
+    const std::vector<const BUUKIEN*>& dsBuuKienMoi) {
+    ds_buu_kien = dsBuuKienMoi;
 }

@@ -149,11 +149,3 @@ std::string KHACHHANGSERVICE::layNgayHienTai() {
          << (current->tm_year + 1900);
     return ngay.str();
 }
-
-int KHACHHANGSERVICE::GetSoLuongKhachHangHomNay() const {
-    return so_luong_khach_hang_hom_nay;
-}
-
-void KHACHHANGSERVICE::SetSoLuongKhachHangHomNay(int soLuongMoi) {
-    so_luong_khach_hang_hom_nay = soLuongMoi;
-}

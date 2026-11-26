@@ -22,15 +22,16 @@ if ($sourceFiles.Count -eq 0) {
 
 $outputDirectory = Join-Path $env:TEMP "TULAM-build"
 New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
-$executablePath = Join-Path $outputDirectory "main.exe"
+$executablePath = Join-Path $outputDirectory (
+    "main-" + [Guid]::NewGuid().ToString("N") + ".exe")
 
 & $compiler.Source -std=c++14 -Wall -Wextra -Wpedantic `
-    -I $PSScriptRoot @sourceFiles -o $executablePath
+    -I $PSScriptRoot @sourceFiles -o $executablePath -lcrypto
 if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
 }
 
-Write-Output "Build thanh cong."
+Write-Output "Build thanh cong: $executablePath"
 if ($BuildOnly) {
     exit 0
 }

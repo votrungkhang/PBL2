@@ -51,8 +51,6 @@ public:
     std::vector<ThongTinKhachHang> layDanhSachKhachHang() const;
 
     static std::string layNgayHienTai();
-    int GetSoLuongKhachHangHomNay() const;
-    void SetSoLuongKhachHangHomNay(int soLuongMoi);
 };
 
 #endif

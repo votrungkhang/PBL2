@@ -8,6 +8,9 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#ifdef _WIN32
+#include <conio.h>
+#endif
 using namespace std;
 
 namespace {
@@ -82,6 +85,8 @@ void hienThiThongTinNhanVien(
          << ": " << nhanVien.chucVu << '\n'
          << left << setw(24) << "So dien thoai"
          << ": " << nhanVien.sdt << '\n'
+         << left << setw(24) << "Email dang nhap"
+         << ": " << nhanVien.email << '\n'
          << duongKe << '\n';
 }
 
@@ -118,6 +123,31 @@ void hienThiThongTinPhuongTien(
          << ": " << phuongTien.taiTrongToiDa << '\n'
          << left << setw(24) << "Trang thai"
          << ": " << phuongTien.trangThai << '\n'
+         << duongKe << '\n';
+}
+
+void hienThiThongTinChuyenXe(
+    const ThongTinChuyenXe& chuyenXe,
+    const string& tieuDe) {
+    const string duongKe(60, '=');
+    cout << '\n' << duongKe << '\n'
+         << tieuDe << '\n'
+         << left << setw(28) << "Ma chuyen"
+         << ": " << chuyenXe.maChuyen << '\n'
+         << left << setw(28) << "Ngay van chuyen"
+         << ": " << chuyenXe.ngayVanChuyen << '\n'
+         << left << setw(28) << "Dia chi xuat phat"
+         << ": " << chuyenXe.diaChiXuatPhat << '\n'
+         << left << setw(28) << "Dia chi den"
+         << ": " << chuyenXe.diaChiDen << '\n'
+         << left << setw(28) << "Ma tai xe"
+         << ": " << chuyenXe.maTaiXe << '\n'
+         << left << setw(28) << "Ma phuong tien"
+         << ": " << chuyenXe.maPhuongTien << '\n'
+         << left << setw(28) << "Trang thai"
+         << ": " << chuyenXe.trangThai << '\n'
+         << left << setw(28) << "So buu kien"
+         << ": " << chuyenXe.dsBuuKien.size() << '\n'
          << duongKe << '\n';
 }
 
@@ -211,6 +241,20 @@ void inDanhSachPhuongTien(
     }
 }
 
+void inDanhSachChuyenXe(const vector<ThongTinChuyenXe>& danhSach) {
+    if (danhSach.empty()) {
+        cout << "Danh sach chuyen xe dang trong.\n";
+        return;
+    }
+
+    cout << "\nDANH SACH CHUYEN XE (" << danhSach.size()
+         << " chuyen xe)\n";
+    for (size_t i = 0; i < danhSach.size(); ++i) {
+        hienThiThongTinChuyenXe(
+            danhSach[i], "CHUYEN XE " + to_string(i + 1));
+    }
+}
+
 template <typename Number>
 bool nhapSo(const string& loiNhac, Number& giaTri);
 bool nhapSoThuc(const string& loiNhac, double& giaTri);
@@ -262,6 +306,8 @@ bool nhapThongTinNhanVien(ThongTinNhanVien& thongTin) {
     if (!getline(cin, thongTin.chucVu)) return false;
     cout << "Nhap so dien thoai: ";
     if (!getline(cin, thongTin.sdt)) return false;
+    cout << "Nhap email dang nhap: ";
+    if (!getline(cin, thongTin.email)) return false;
     return true;
 }
 
@@ -285,6 +331,30 @@ bool nhapThongTinPhuongTien(ThongTinPhuongTien& thongTin) {
         return false;
     }
     cout << "Nhap trang thai (SAN_SANG/BAO_TRI): ";
+    if (!getline(cin, thongTin.trangThai)) return false;
+    return true;
+}
+
+bool nhapThongTinChuyenXe(
+    ThongTinChuyenXe& thongTin,
+    bool nhapKhoa) {
+    if (nhapKhoa) {
+        cout << "Nhap ma chuyen: ";
+        if (!getline(cin, thongTin.maChuyen)) return false;
+    }
+    cout << "Nhap ngay van chuyen: ";
+    if (!getline(cin, thongTin.ngayVanChuyen)) return false;
+    cout << "Nhap dia chi xuat phat: ";
+    if (!getline(cin, thongTin.diaChiXuatPhat)) return false;
+    cout << "Nhap dia chi den: ";
+    if (!getline(cin, thongTin.diaChiDen)) return false;
+    if (nhapKhoa) {
+        cout << "Nhap ma tai xe: ";
+        if (!getline(cin, thongTin.maTaiXe)) return false;
+        cout << "Nhap ma phuong tien: ";
+        if (!getline(cin, thongTin.maPhuongTien)) return false;
+    }
+    cout << "Nhap trang thai chuyen xe: ";
     if (!getline(cin, thongTin.trangThai)) return false;
     return true;
 }
@@ -313,6 +383,39 @@ bool nhapSo(const string& loiNhac, Number& giaTri) {
 bool nhapSoThuc(const string& loiNhac, double& giaTri) {
     return nhapSo(loiNhac, giaTri);
 }
+
+bool nhapMatKhau(const string& loiNhac, string& matKhau) {
+    cout << loiNhac;
+#ifdef _WIN32
+    matKhau.clear();
+    while (true) {
+        const int kyTu = _getch();
+        if (kyTu == '\r' || kyTu == '\n') {
+            break;
+        }
+        if (kyTu == '\b') {
+            if (!matKhau.empty()) {
+                matKhau.pop_back();
+                cout << "\b \b";
+            }
+            continue;
+        }
+        if (kyTu == 0 || kyTu == 224) {
+            _getch();
+            continue;
+        }
+        if (kyTu >= 32 && kyTu <= 126) {
+            matKhau.push_back(static_cast<char>(kyTu));
+            cout << '*';
+        }
+    }
+    cout << '\n';
+    return true;
+#else
+    return getline(cin, matKhau);
+#endif
+}
+
 }
 
 CONSOLEUI::CONSOLEUI(
@@ -320,27 +423,176 @@ CONSOLEUI::CONSOLEUI(
     KHACHHANGSERVICE& khachHangService,
     NHANVIENSERVICE& nhanVienService,
     TAIXESERVICE& taiXeService,
-    PHUONGTIENSERVICE& phuongTienService)
+    PHUONGTIENSERVICE& phuongTienService,
+    CHUYENXESERVICE& chuyenXeService)
     : buuKienService(buuKienService),
       khachHangService(khachHangService),
       nhanVienService(nhanVienService),
       taiXeService(taiXeService),
-      phuongTienService(phuongTienService) {}
+      phuongTienService(phuongTienService),
+      chuyenXeService(chuyenXeService),
+      nguoiDungLaQuanLy(false),
+      maNhanVienDangNhap() {}
+
+bool CONSOLEUI::taoTaiKhoanNhanVienDauTien() {
+    cout << "Chua co nhan vien. Hay tao tai khoan nhan vien dau tien.\n";
+    ThongTinNhanVien thongTin = {};
+    if (!nhapThongTinNhanVien(thongTin)) {
+        return false;
+    }
+
+    switch (nhanVienService.themNhanVien(thongTin)) {
+    case KetQuaThemNhanVien::THANH_CONG:
+        maNhanVienDangNhap = thongTin.maNhanVien;
+        nguoiDungLaQuanLy =
+            chuanHoaTieuChi(thongTin.chucVu) == "QUAN LY";
+        cout << "Tao tai khoan nhan vien thanh cong. Ma nhan vien: "
+             << thongTin.maNhanVien
+             << "\nMat khau mac dinh: 123456\n";
+        return true;
+    case KetQuaThemNhanVien::MA_TRONG:
+        cout << "Khong tao duoc ma nhan vien.\n";
+        break;
+    case KetQuaThemNhanVien::EMAIL_KHONG_HOP_LE:
+        cout << "Email khong hop le.\n";
+        break;
+    case KetQuaThemNhanVien::EMAIL_DA_TON_TAI:
+        cout << "Email da duoc su dung.\n";
+        break;
+    case KetQuaThemNhanVien::LOI_LUU_TRU:
+        cout << "Khong the tao tai khoan nhan vien.\n";
+        break;
+    }
+    return false;
+}
+
+bool CONSOLEUI::dangNhapNhanVien() {
+    if (nhanVienService.layDanhSachNhanVien().empty()) {
+        return taoTaiKhoanNhanVienDauTien();
+    }
+
+    int luaChon = -1;
+    while (true) {
+        string dongLuaChon;
+        cout << "\n=== NHAN VIEN ===\n"
+             << "1. Dang nhap bang email\n"
+             << "0. Quay lai chon vai tro\n"
+             << "Lua chon: ";
+
+        if (!getline(cin, dongLuaChon)) {
+            return false;
+        }
+        istringstream inputLuaChon(dongLuaChon);
+        if (!(inputLuaChon >> luaChon)) {
+            cout << "Lua chon khong hop le.\n";
+            continue;
+        }
+        inputLuaChon >> ws;
+        if (!inputLuaChon.eof()) {
+            cout << "Lua chon khong hop le.\n";
+            continue;
+        }
+
+        if (luaChon == 0) {
+            return false;
+        }
+        if (luaChon == 1) {
+            string email;
+            string matKhau;
+            cout << "Nhap email: ";
+            if (!getline(cin, email)
+                || !nhapMatKhau("Nhap mat khau: ", matKhau)) {
+                return false;
+            }
+
+            ThongTinNhanVien nhanVienDaXacThuc;
+            if (nhanVienService.xacThucNhanVien(
+                    email, matKhau, nhanVienDaXacThuc)) {
+                maNhanVienDangNhap =
+                    nhanVienDaXacThuc.maNhanVien;
+                nguoiDungLaQuanLy =
+                    chuanHoaTieuChi(nhanVienDaXacThuc.chucVu) == "QUAN LY";
+                cout << "Dang nhap thanh cong.\n";
+                return true;
+            }
+            cout << "Email hoac mat khau khong dung.\n";
+            continue;
+        }
+        cout << "Lua chon khong hop le.\n";
+    }
+}
 
 int CONSOLEUI::run() {
+    while (true) {
+        int luaChonVaiTro = -1;
+        string dongLuaChon;
+        cout << "\n=== CHON VAI TRO ===\n"
+             << "1. Nhan vien\n"
+             << "2. Khach hang\n"
+             << "0. Thoat\n"
+             << "Lua chon: ";
+
+        if (!getline(cin, dongLuaChon)) {
+            return 0;
+        }
+        istringstream inputLuaChon(dongLuaChon);
+        if (!(inputLuaChon >> luaChonVaiTro)) {
+            cout << "Lua chon khong hop le.\n";
+            continue;
+        }
+        inputLuaChon >> ws;
+        if (!inputLuaChon.eof()) {
+            cout << "Lua chon khong hop le.\n";
+            continue;
+        }
+
+        if (luaChonVaiTro == 0) {
+            return 0;
+        }
+        if (luaChonVaiTro == 1) {
+            if (dangNhapNhanVien()) {
+                break;
+            }
+            continue;
+        }
+        if (luaChonVaiTro == 2) {
+            string maKhachHang;
+            cout << "Nhap ma khach hang: ";
+            if (!getline(cin, maKhachHang)) {
+                return 0;
+            }
+
+            ThongTinKhachHang khachHang = {};
+            if (!khachHangService.timKhachHangTheoMa(
+                    maKhachHang, khachHang)) {
+                cout << "Khong tim thay ma khach hang.\n";
+                continue;
+            }
+            cout << "Xin chao " << khachHang.hoTen << ".\n";
+            menuTraCuuBuuKienCuaKhachHang(maKhachHang);
+            continue;
+        }
+        cout << "Lua chon khong hop le.\n";
+    }
+
     int luaChon = -1;
     while (true) {
         string dongLuaChon;
         cout << "\n=== HE THONG QUAN LY ===\n"
                   << "1. Quan ly buu kien\n"
-                  << "2. Quan ly khach hang\n"
-                  << "3. Quan ly nhan vien\n"
-                  << "4. Quan ly tai xe\n"
-                  << "5. Quan ly phuong tien\n"
-                  << "0. Thoat\n"
-                  << "Buu kien, khach hang, nhan vien, tai xe va phuong tien: "
-                     "tu dong doc khi khoi dong, luu khi thoat.\n"
-                  << "Lua chon: ";
+                  << "2. Quan ly khach hang\n";
+        if (nguoiDungLaQuanLy) {
+            cout << "3. Quan ly nhan vien\n";
+        }
+        cout << "4. Quan ly tai xe\n"
+             << "5. Quan ly phuong tien\n"
+             << "6. Quan ly chuyen xe\n"
+             << "7. Tai khoan cua toi\n"
+             << "0. Thoat\n"
+             << "Buu kien, khach hang, nhan vien, tai xe va phuong tien: "
+                "tu dong doc khi khoi dong, luu khi thoat.\n"
+             << "Chuyen xe chi duoc luu trong phien chay hien tai.\n"
+             << "Lua chon: ";
 
         if (!getline(cin, dongLuaChon)) {
             return 0;
@@ -364,7 +616,11 @@ int CONSOLEUI::run() {
             menuQuanLyKhachHang();
             break;
         case 3:
-            menuQuanLyNhanVien();
+            if (nguoiDungLaQuanLy) {
+                menuQuanLyNhanVien();
+            } else {
+                cout << "Ban khong co quyen quan ly nhan vien.\n";
+            }
             break;
         case 4:
             menuQuanLyTaiXe();
@@ -372,11 +628,80 @@ int CONSOLEUI::run() {
         case 5:
             menuQuanLyPhuongTien();
             break;
+        case 6:
+            menuQuanLyChuyenXe();
+            break;
+        case 7:
+            menuTaiKhoanCuaToi();
+            break;
         case 0:
             return 0;
         default:
             cout << "Lua chon khong hop le.\n";
         }
+    }
+}
+
+void CONSOLEUI::menuTraCuuBuuKienCuaKhachHang(
+    const string& maKhachHang) const {
+    const vector<ThongTinBuuKien> danhSachBuuKien =
+        buuKienService.layDanhSachBuuKien();
+    size_t soBuuKienCuaKhach = 0;
+    for (const ThongTinBuuKien& buuKien : danhSachBuuKien) {
+        if (buuKien.maNguoiGui == maKhachHang
+            || buuKien.maNguoiNhan == maKhachHang) {
+            ++soBuuKienCuaKhach;
+            hienThiThongTinBuuKien(
+                buuKien,
+                "BUU KIEN CUA BAN " + to_string(soBuuKienCuaKhach));
+        }
+    }
+    if (soBuuKienCuaKhach == 0) {
+        cout << "\nHien chua co buu kien nao gan voi ma khach hang nay.\n";
+    }
+
+    while (true) {
+        string maBuuKien;
+        cout << "\n=== TRA CUU BUU KIEN ===\n"
+             << "Nhap ma buu kien can xem lai (0 de dang xuat): ";
+        if (!getline(cin, maBuuKien) || maBuuKien == "0") {
+            return;
+        }
+        if (maBuuKien.empty()) {
+            cout << "Ma buu kien khong duoc de trong.\n";
+            continue;
+        }
+        timKiemBuuKienCuaKhachHang(maKhachHang, maBuuKien);
+    }
+}
+
+void CONSOLEUI::timKiemBuuKienCuaKhachHang(
+    const string& maKhachHang,
+    const string& maBuuKien) const {
+    ThongTinBuuKien buuKien = {};
+    if (!buuKienService.timBuuKienTheoMa(maBuuKien, buuKien)
+        || (buuKien.maNguoiGui != maKhachHang
+            && buuKien.maNguoiNhan != maKhachHang)) {
+        cout << "Khong tim thay buu kien cua khach hang nay.\n";
+        return;
+    }
+
+    hienThiThongTinBuuKien(buuKien, "THONG TIN BUU KIEN");
+
+    ThongTinKhachHang khachGui = {};
+    if (khachHangService.timKhachHangTheoMa(
+            buuKien.maNguoiGui, khachGui)) {
+        hienThiThongTinKhachHang(khachGui, "THONG TIN KHACH HANG GUI");
+    } else {
+        cout << "Khong tim thay thong tin khach hang gui.\n";
+    }
+
+    ThongTinKhachHang khachNhan = {};
+    if (khachHangService.timKhachHangTheoMa(
+            buuKien.maNguoiNhan, khachNhan)) {
+        hienThiThongTinKhachHang(khachNhan, "THONG TIN KHACH HANG NHAN");
+    } else {
+        cout << "Khong tim thay thong tin khach hang nhan.\n";
     }
 }
 
@@ -533,6 +858,113 @@ void CONSOLEUI::menuQuanLyNhanVien() {
     }
 }
 
+void CONSOLEUI::menuTaiKhoanCuaToi() {
+    int luaChon = -1;
+    while (true) {
+        string dongLuaChon;
+        cout << "\n=== TAI KHOAN CUA TOI ===\n"
+             << "1. Xem thong tin tai khoan\n"
+             << "2. Doi email va/hoac mat khau\n"
+             << "0. Quay lai\n"
+             << "Lua chon: ";
+
+        if (!getline(cin, dongLuaChon)) {
+            return;
+        }
+        istringstream inputLuaChon(dongLuaChon);
+        if (!(inputLuaChon >> luaChon)) {
+            cout << "Lua chon khong hop le.\n";
+            continue;
+        }
+        inputLuaChon >> ws;
+        if (!inputLuaChon.eof()) {
+            cout << "Lua chon khong hop le.\n";
+            continue;
+        }
+
+        if (luaChon == 0) {
+            return;
+        }
+        if (luaChon == 1) {
+            ThongTinNhanVien taiKhoan;
+            if (!nhanVienService.timNhanVienTheoMa(
+                    maNhanVienDangNhap, taiKhoan)) {
+                cout << "Khong tim thay thong tin tai khoan.\n";
+                continue;
+            }
+            cout << "Email: " << taiKhoan.email << '\n'
+                 << "Mat khau: ******** "
+                    "(chi luu dang hash, khong the xem mat khau goc).\n";
+            continue;
+        }
+        if (luaChon == 2) {
+            string matKhauHienTai;
+            string emailMoi;
+            string matKhauMoi;
+            if (!nhapMatKhau(
+                    "Nhap mat khau hien tai: ", matKhauHienTai)) {
+                return;
+            }
+            cout << "Nhap email moi (Enter de giu nguyen): ";
+            if (!getline(cin, emailMoi)
+                || !nhapMatKhau(
+                    "Nhap mat khau moi (Enter de giu nguyen): ",
+                    matKhauMoi)) {
+                return;
+            }
+
+            if (!matKhauMoi.empty()) {
+                string xacNhanMatKhauMoi;
+                if (!nhapMatKhau(
+                        "Nhap lai mat khau moi: ",
+                        xacNhanMatKhauMoi)) {
+                    return;
+                }
+                if (matKhauMoi != xacNhanMatKhauMoi) {
+                    cout << "Mat khau moi nhap lai khong khop.\n";
+                    continue;
+                }
+            }
+
+            switch (nhanVienService.capNhatTaiKhoanNhanVien(
+                maNhanVienDangNhap,
+                matKhauHienTai,
+                emailMoi,
+                matKhauMoi)) {
+            case KetQuaCapNhatTaiKhoanNhanVien::THANH_CONG:
+                cout << "Cap nhat tai khoan thanh cong.\n";
+                break;
+            case KetQuaCapNhatTaiKhoanNhanVien::
+                NHAN_VIEN_KHONG_TIM_THAY:
+                cout << "Khong tim thay tai khoan nhan vien.\n";
+                break;
+            case KetQuaCapNhatTaiKhoanNhanVien::
+                MAT_KHAU_HIEN_TAI_KHONG_DUNG:
+                cout << "Mat khau hien tai khong dung.\n";
+                break;
+            case KetQuaCapNhatTaiKhoanNhanVien::KHONG_CO_THAY_DOI:
+                cout << "Ban chua nhap email hoac mat khau moi.\n";
+                break;
+            case KetQuaCapNhatTaiKhoanNhanVien::EMAIL_KHONG_HOP_LE:
+                cout << "Email moi khong hop le.\n";
+                break;
+            case KetQuaCapNhatTaiKhoanNhanVien::EMAIL_DA_TON_TAI:
+                cout << "Email moi da duoc su dung.\n";
+                break;
+            case KetQuaCapNhatTaiKhoanNhanVien::
+                MAT_KHAU_MOI_KHONG_HOP_LE:
+                cout << "Mat khau moi phai co tu 8 den 1024 ky tu.\n";
+                break;
+            case KetQuaCapNhatTaiKhoanNhanVien::LOI_LUU_TRU:
+                cout << "Khong the cap nhat tai khoan.\n";
+                break;
+            }
+            continue;
+        }
+        cout << "Lua chon khong hop le.\n";
+    }
+}
+
 void CONSOLEUI::menuQuanLyTaiXe() {
     int luaChon = -1;
     while (true) {
@@ -626,6 +1058,57 @@ void CONSOLEUI::menuQuanLyPhuongTien() {
             break;
         case 5:
             xoaPhuongTien();
+            break;
+        case 0:
+            return;
+        default:
+            cout << "Lua chon khong hop le.\n";
+        }
+    }
+}
+
+void CONSOLEUI::menuQuanLyChuyenXe() {
+    int luaChon = -1;
+    while (true) {
+        string dongLuaChon;
+        cout << "\n=== QUAN LY CHUYEN XE ===\n"
+             << "1. Them chuyen xe\n"
+             << "2. Cap nhat thong tin\n"
+             << "3. Tim chuyen xe theo ma tai xe va ma phuong tien\n"
+             << "4. Hien thi danh sach\n"
+             << "5. Xoa chuyen xe\n"
+             << "0. Quay lai\n"
+             << "Lua chon: ";
+
+        if (!getline(cin, dongLuaChon)) {
+            return;
+        }
+        istringstream inputLuaChon(dongLuaChon);
+        if (!(inputLuaChon >> luaChon)) {
+            cout << "Lua chon khong hop le.\n";
+            continue;
+        }
+        inputLuaChon >> ws;
+        if (!inputLuaChon.eof()) {
+            cout << "Lua chon khong hop le.\n";
+            continue;
+        }
+
+        switch (luaChon) {
+        case 1:
+            themChuyenXe();
+            break;
+        case 2:
+            capNhatChuyenXe();
+            break;
+        case 3:
+            timKiemChuyenXe();
+            break;
+        case 4:
+            hienThiDanhSachChuyenXe();
+            break;
+        case 5:
+            xoaChuyenXe();
             break;
         case 0:
             return;
@@ -1056,10 +1539,17 @@ void CONSOLEUI::themNhanVien() {
     switch (nhanVienService.themNhanVien(thongTin)) {
     case KetQuaThemNhanVien::THANH_CONG:
         cout << "Them nhan vien thanh cong. Ma nhan vien: "
-             << thongTin.maNhanVien << '\n';
+             << thongTin.maNhanVien
+             << "\nMat khau mac dinh: 123456\n";
         break;
     case KetQuaThemNhanVien::MA_TRONG:
         cout << "Khong tao duoc ma nhan vien.\n";
+        break;
+    case KetQuaThemNhanVien::EMAIL_KHONG_HOP_LE:
+        cout << "Email khong hop le.\n";
+        break;
+    case KetQuaThemNhanVien::EMAIL_DA_TON_TAI:
+        cout << "Email da duoc su dung.\n";
         break;
     case KetQuaThemNhanVien::LOI_LUU_TRU:
         cout << "Khong the luu nhan vien.\n";
@@ -1112,12 +1602,41 @@ void CONSOLEUI::capNhatNhanVien() {
         return;
     }
 
-    switch (nhanVienService.capNhatNhanVien(maNhanVien, thongTin)) {
+    string matKhauMoi;
+    if (!nhapMatKhau(
+            "Mat khau moi (Enter de giu mat khau hien tai): ",
+            matKhauMoi)) {
+        return;
+    }
+    if (!matKhauMoi.empty()) {
+        string xacNhanMatKhauMoi;
+        if (!nhapMatKhau(
+                "Nhap lai mat khau moi: ",
+                xacNhanMatKhauMoi)) {
+            return;
+        }
+        if (matKhauMoi != xacNhanMatKhauMoi) {
+            cout << "Mat khau moi nhap lai khong khop.\n";
+            return;
+        }
+    }
+
+    switch (nhanVienService.capNhatNhanVien(
+        maNhanVien, thongTin, matKhauMoi)) {
     case KetQuaCapNhatNhanVien::THANH_CONG:
         cout << "Cap nhat nhan vien thanh cong.\n";
         break;
     case KetQuaCapNhatNhanVien::KHONG_TIM_THAY:
         cout << "Khong tim thay nhan vien de cap nhat.\n";
+        break;
+    case KetQuaCapNhatNhanVien::EMAIL_KHONG_HOP_LE:
+        cout << "Email khong hop le.\n";
+        break;
+    case KetQuaCapNhatNhanVien::EMAIL_DA_TON_TAI:
+        cout << "Email da duoc su dung.\n";
+        break;
+    case KetQuaCapNhatNhanVien::MAT_KHAU_MOI_KHONG_HOP_LE:
+        cout << "Mat khau moi phai co tu 8 den 1024 ky tu.\n";
         break;
     case KetQuaCapNhatNhanVien::LOI_LUU_TRU:
         cout << "Khong the cap nhat nhan vien.\n";
@@ -1412,4 +1931,152 @@ void CONSOLEUI::xoaPhuongTien() {
 void CONSOLEUI::hienThiDanhSachPhuongTien() const {
     inDanhSachPhuongTien(
         phuongTienService.layDanhSachPhuongTien());
+}
+
+void CONSOLEUI::themChuyenXe() {
+    ThongTinChuyenXe thongTin = {};
+    if (!nhapThongTinChuyenXe(thongTin, true)) {
+        return;
+    }
+
+    switch (chuyenXeService.themChuyenXe(thongTin)) {
+    case KetQuaThemChuyenXe::THANH_CONG:
+        cout << "Them chuyen xe thanh cong.\n";
+        break;
+    case KetQuaThemChuyenXe::MA_CHUYEN_TRONG:
+        cout << "Ma chuyen khong duoc de trong.\n";
+        break;
+    case KetQuaThemChuyenXe::MA_TAI_XE_TRONG:
+        cout << "Ma tai xe khong duoc de trong.\n";
+        break;
+    case KetQuaThemChuyenXe::MA_PHUONG_TIEN_TRONG:
+        cout << "Ma phuong tien khong duoc de trong.\n";
+        break;
+    case KetQuaThemChuyenXe::DA_TON_TAI:
+        cout << "Da ton tai chuyen xe voi ma tai xe va ma phuong tien nay.\n";
+        break;
+    case KetQuaThemChuyenXe::LOI_LUU_TRU:
+        cout << "Khong the luu chuyen xe.\n";
+        break;
+    }
+}
+
+void CONSOLEUI::timKiemChuyenXe() const {
+    string maTaiXe;
+    string maPhuongTien;
+    cout << "Nhap ma tai xe: ";
+    if (!getline(cin, maTaiXe)) {
+        return;
+    }
+    cout << "Nhap ma phuong tien: ";
+    if (!getline(cin, maPhuongTien)) {
+        return;
+    }
+    if (maTaiXe.empty() || maPhuongTien.empty()) {
+        cout << "Ma tai xe va ma phuong tien khong duoc de trong.\n";
+        return;
+    }
+
+    ThongTinChuyenXe ketQua = {};
+    if (!chuyenXeService.timChuyenXe(
+            maTaiXe, maPhuongTien, ketQua)) {
+        cout << "Khong tim thay chuyen xe voi ma tai xe "
+             << maTaiXe << " va ma phuong tien "
+             << maPhuongTien << ".\n";
+        return;
+    }
+
+    hienThiThongTinChuyenXe(ketQua, "KET QUA TIM KIEM");
+}
+
+void CONSOLEUI::capNhatChuyenXe() {
+    string maTaiXe;
+    string maPhuongTien;
+    cout << "Nhap ma tai xe cua chuyen xe can cap nhat: ";
+    if (!getline(cin, maTaiXe)) {
+        return;
+    }
+    cout << "Nhap ma phuong tien cua chuyen xe can cap nhat: ";
+    if (!getline(cin, maPhuongTien)) {
+        return;
+    }
+    if (maTaiXe.empty() || maPhuongTien.empty()) {
+        cout << "Ma tai xe va ma phuong tien khong duoc de trong.\n";
+        return;
+    }
+
+    ThongTinChuyenXe thongTin = {};
+    if (!chuyenXeService.timChuyenXe(
+            maTaiXe, maPhuongTien, thongTin)) {
+        cout << "Khong tim thay chuyen xe can cap nhat.\n";
+        return;
+    }
+
+    hienThiThongTinChuyenXe(thongTin, "THONG TIN HIEN TAI");
+    cout << "Nhap thong tin moi (ma tai xe va ma phuong tien "
+            "se duoc giu nguyen):\n";
+    if (!nhapThongTinChuyenXe(thongTin, false)) {
+        return;
+    }
+
+    switch (chuyenXeService.capNhatChuyenXe(
+        maTaiXe, maPhuongTien, thongTin)) {
+    case KetQuaCapNhatChuyenXe::THANH_CONG:
+        cout << "Cap nhat chuyen xe thanh cong.\n";
+        break;
+    case KetQuaCapNhatChuyenXe::KHONG_TIM_THAY:
+        cout << "Khong tim thay chuyen xe de cap nhat.\n";
+        break;
+    case KetQuaCapNhatChuyenXe::LOI_LUU_TRU:
+        cout << "Khong the cap nhat chuyen xe.\n";
+        break;
+    }
+}
+
+void CONSOLEUI::xoaChuyenXe() {
+    string maTaiXe;
+    string maPhuongTien;
+    cout << "Nhap ma tai xe cua chuyen xe can xoa: ";
+    if (!getline(cin, maTaiXe)) {
+        return;
+    }
+    cout << "Nhap ma phuong tien cua chuyen xe can xoa: ";
+    if (!getline(cin, maPhuongTien)) {
+        return;
+    }
+    if (maTaiXe.empty() || maPhuongTien.empty()) {
+        cout << "Ma tai xe va ma phuong tien khong duoc de trong.\n";
+        return;
+    }
+
+    ThongTinChuyenXe thongTin = {};
+    if (!chuyenXeService.timChuyenXe(
+            maTaiXe, maPhuongTien, thongTin)) {
+        cout << "Khong tim thay chuyen xe can xoa.\n";
+        return;
+    }
+    hienThiThongTinChuyenXe(thongTin, "CHUYEN XE SE BI XOA");
+
+    string xacNhan;
+    cout << "Nhap XOA de xac nhan xoa chuyen xe: ";
+    if (!getline(cin, xacNhan) || xacNhan != "XOA") {
+        cout << "Da huy thao tac xoa.\n";
+        return;
+    }
+
+    switch (chuyenXeService.xoaChuyenXe(maTaiXe, maPhuongTien)) {
+    case KetQuaXuLyChuyenXe::THANH_CONG:
+        cout << "Da xoa chuyen xe.\n";
+        break;
+    case KetQuaXuLyChuyenXe::KHONG_TIM_THAY:
+        cout << "Khong tim thay chuyen xe de xoa.\n";
+        break;
+    case KetQuaXuLyChuyenXe::LOI_LUU_TRU:
+        cout << "Khong the xoa chuyen xe.\n";
+        break;
+    }
+}
+
+void CONSOLEUI::hienThiDanhSachChuyenXe() const {
+    inDanhSachChuyenXe(chuyenXeService.layDanhSachChuyenXe());
 }

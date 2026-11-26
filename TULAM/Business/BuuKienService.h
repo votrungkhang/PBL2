@@ -68,8 +68,6 @@ public:
     KetQuaXuLyBuuKien xoaBuuKien(const std::string& maBuuKien);
     std::vector<ThongTinBuuKien> layDanhSachBuuKien() const;
     static std::string layNgayHienTai();
-    int GetSoLuongBuuKienHomNay();
-    void SetSoLuongBuuKienHomNay(const int&);
 };
 
 #endif

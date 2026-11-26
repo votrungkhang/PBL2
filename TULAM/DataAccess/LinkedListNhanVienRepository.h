@@ -13,7 +13,6 @@ private:
 
     Node* head;
     Node* tail;
-    int soLuongNhanVien;
 
 public:
     LINKEDLISTNHANVIENREPOSITORY();
@@ -32,8 +31,6 @@ public:
         std::unique_ptr<NHANVIEN> nhanVien) override;
     bool remove(const std::string& maNhanVien) override;
     std::vector<const NHANVIEN*> getAll() const override;
-    int getSoLuongNhanVien() const override;
-    void setSoLuongNhanVien(const int& soLuongNhanVienMoi) override;
 };
 
 #endif

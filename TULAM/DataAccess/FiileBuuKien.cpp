@@ -110,7 +110,6 @@ bool FILEBUUKIEN::read(IBUUKIENREPOSITORY& dslk){
     }
 
     string line;
-    unique_ptr<BUUKIEN> buuKien;
     try{
         while(getline(file,line)){
             if(line.empty()){

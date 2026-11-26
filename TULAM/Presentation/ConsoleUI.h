@@ -6,6 +6,9 @@
 #include "../Business/NhanVienService.h"
 #include "../Business/TaiXeService.h"
 #include "../Business/PhuongTienService.h"
+#include "../Business/ChuyenXeService.h"
+
+#include <string>
 
 class CONSOLEUI {
 private:
@@ -14,13 +17,25 @@ private:
     NHANVIENSERVICE& nhanVienService;
     TAIXESERVICE& taiXeService;
     PHUONGTIENSERVICE& phuongTienService;
+    CHUYENXESERVICE& chuyenXeService;
+    bool nguoiDungLaQuanLy;
+    std::string maNhanVienDangNhap;
 
     void menuQuanLyBuuKien();
     void menuTimKiemVaThongKe();
     void menuQuanLyKhachHang();
     void menuQuanLyNhanVien();
+    void menuTaiKhoanCuaToi();
     void menuQuanLyTaiXe();
     void menuQuanLyPhuongTien();
+    void menuQuanLyChuyenXe();
+    bool taoTaiKhoanNhanVienDauTien();
+    bool dangNhapNhanVien();
+    void menuTraCuuBuuKienCuaKhachHang(
+        const std::string& maKhachHang) const;
+    void timKiemBuuKienCuaKhachHang(
+        const std::string& maKhachHang,
+        const std::string& maBuuKien) const;
     void themBuuKien();
     void timKiemBuuKien() const;
     void capNhatBuuKien();
@@ -50,6 +65,11 @@ private:
     void capNhatPhuongTien();
     void xoaPhuongTien();
     void hienThiDanhSachPhuongTien() const;
+    void themChuyenXe();
+    void timKiemChuyenXe() const;
+    void capNhatChuyenXe();
+    void xoaChuyenXe();
+    void hienThiDanhSachChuyenXe() const;
 
 public:
     CONSOLEUI(
@@ -57,7 +77,8 @@ public:
         KHACHHANGSERVICE& khachHangService,
         NHANVIENSERVICE& nhanVienService,
         TAIXESERVICE& taiXeService,
-        PHUONGTIENSERVICE& phuongTienService);
+        PHUONGTIENSERVICE& phuongTienService,
+        CHUYENXESERVICE& chuyenXeService);
     int run();
 };
 

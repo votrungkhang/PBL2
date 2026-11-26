@@ -13,7 +13,6 @@ private:
 
     Node* head;
     Node* tail;
-    int soLuongTaiXe;
 
 public:
     LINKEDLISTTAIXEREPOSITORY();
@@ -32,8 +31,6 @@ public:
         std::unique_ptr<TAIXE> taiXe) override;
     bool remove(const std::string& maTaiXe) override;
     std::vector<const TAIXE*> getAll() const override;
-    int getSoLuongTaiXe() const override;
-    void setSoLuongTaiXe(const int& soLuongTaiXeMoi) override;
 };
 
 #endif

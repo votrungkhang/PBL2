@@ -4,11 +4,13 @@ NHANVIEN::NHANVIEN(
     const string& ma_nhan_vien,
     const string& ho_ten,
     const string& chuc_vu,
-    const string& sdt)
+    const string& sdt,
+    const string& email)
     : ma_nhan_vien(ma_nhan_vien),
       ho_ten(ho_ten),
       chuc_vu(chuc_vu),
-      sdt(sdt) {}
+      sdt(sdt),
+      email(email) {}
 
 const string& NHANVIEN::GetMaNhanVien() const {
     return ma_nhan_vien;
@@ -40,4 +42,33 @@ const string& NHANVIEN::GetSdt() const {
 
 void NHANVIEN::SetSdt(const string& sdtMoi) {
     sdt = sdtMoi;
+}
+
+const string& NHANVIEN::GetEmail() const {
+    return email;
+}
+
+void NHANVIEN::SetEmail(const string& emailMoi) {
+    email = emailMoi;
+}
+
+int NHANVIEN::GetSoVongLapMatKhau() const {
+    return so_vong_lap_mat_khau;
+}
+
+const array<unsigned char, 16>& NHANVIEN::GetSaltMatKhau() const {
+    return salt_mat_khau;
+}
+
+const array<unsigned char, 32>& NHANVIEN::GetHashMatKhau() const {
+    return hash_mat_khau;
+}
+
+void NHANVIEN::SetThongTinMatKhau(
+    int soVongLap,
+    const array<unsigned char, 16>& salt,
+    const array<unsigned char, 32>& hash) {
+    so_vong_lap_mat_khau = soVongLap;
+    salt_mat_khau = salt;
+    hash_mat_khau = hash;
 }

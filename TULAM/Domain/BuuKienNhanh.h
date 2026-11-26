@@ -6,6 +6,7 @@ class BUUKIENNHANH : public BUUKIEN {
 private:
 public:
    BUUKIENNHANH();
+   void tinhTongTienBuuKien() override;
 };
 
 #endif

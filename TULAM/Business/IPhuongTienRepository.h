@@ -18,9 +18,6 @@ public:
         std::unique_ptr<PHUONGTIEN> phuongTien) = 0;
     virtual bool remove(const std::string& maPhuongTien) = 0;
     virtual std::vector<const PHUONGTIEN*> getAll() const = 0;
-    virtual int getSoLuongPhuongTien() const = 0;
-    virtual void setSoLuongPhuongTien(
-        const int& soLuongPhuongTienMoi) = 0;
 };
 
 #endif

@@ -18,9 +18,6 @@ public:
         std::unique_ptr<KHACHHANG> khachHang) = 0;
     virtual bool remove(const std::string& maKhachHang) = 0;
     virtual std::vector<const KHACHHANG*> getAll() const = 0;
-    virtual int getSoLuongKhachHang() const = 0;
-    virtual void setSoLuongKhachHang(
-        const int& soLuongKhachHangMoi) = 0;
 };
 
 #endif

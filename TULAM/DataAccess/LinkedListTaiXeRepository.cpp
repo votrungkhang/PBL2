@@ -6,7 +6,7 @@ LINKEDLISTTAIXEREPOSITORY::Node::Node(std::unique_ptr<TAIXE> taiXe)
     : data(std::move(taiXe)), next(nullptr) {}
 
 LINKEDLISTTAIXEREPOSITORY::LINKEDLISTTAIXEREPOSITORY()
-    : head(nullptr), tail(nullptr), soLuongTaiXe(0) {}
+    : head(nullptr), tail(nullptr) {}
 
 LINKEDLISTTAIXEREPOSITORY::~LINKEDLISTTAIXEREPOSITORY() {
     while (head != nullptr) {
@@ -30,7 +30,6 @@ bool LINKEDLISTTAIXEREPOSITORY::add(std::unique_ptr<TAIXE> taiXe) {
         tail = newNode;
     }
 
-    ++soLuongTaiXe;
     return true;
 }
 
@@ -92,7 +91,6 @@ bool LINKEDLISTTAIXEREPOSITORY::remove(const std::string& maTaiXe) {
             }
 
             delete current;
-            --soLuongTaiXe;
             return true;
         }
         previous = current;
@@ -109,13 +107,4 @@ std::vector<const TAIXE*> LINKEDLISTTAIXEREPOSITORY::getAll() const {
         result.push_back(current->data.get());
     }
     return result;
-}
-
-int LINKEDLISTTAIXEREPOSITORY::getSoLuongTaiXe() const {
-    return soLuongTaiXe;
-}
-
-void LINKEDLISTTAIXEREPOSITORY::setSoLuongTaiXe(
-    const int& soLuongTaiXeMoi) {
-    soLuongTaiXe = soLuongTaiXeMoi;
 }

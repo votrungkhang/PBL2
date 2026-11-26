@@ -13,7 +13,6 @@ private:
 
     Node* head;
     Node* tail;
-    int soLuongKhachHang;
 
 public:
     LINKEDLISTKHACHHANGREPOSITORY();
@@ -32,8 +31,6 @@ public:
         std::unique_ptr<KHACHHANG> khachHang) override;
     bool remove(const std::string& maKhachHang) override;
     std::vector<const KHACHHANG*> getAll() const override;
-    int getSoLuongKhachHang() const override;
-    void setSoLuongKhachHang(const int& soLuongKhachHangMoi) override;
 };
 
 #endif

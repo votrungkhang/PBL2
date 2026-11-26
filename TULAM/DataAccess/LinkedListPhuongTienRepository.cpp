@@ -7,7 +7,7 @@ LINKEDLISTPHUONGTIENREPOSITORY::Node::Node(
     : data(std::move(phuongTien)), next(nullptr) {}
 
 LINKEDLISTPHUONGTIENREPOSITORY::LINKEDLISTPHUONGTIENREPOSITORY()
-    : head(nullptr), tail(nullptr), soLuongPhuongTien(0) {}
+    : head(nullptr), tail(nullptr) {}
 
 LINKEDLISTPHUONGTIENREPOSITORY::~LINKEDLISTPHUONGTIENREPOSITORY() {
     while (head != nullptr) {
@@ -32,7 +32,6 @@ bool LINKEDLISTPHUONGTIENREPOSITORY::add(
         tail = newNode;
     }
 
-    ++soLuongPhuongTien;
     return true;
 }
 
@@ -96,7 +95,6 @@ bool LINKEDLISTPHUONGTIENREPOSITORY::remove(
             }
 
             delete current;
-            --soLuongPhuongTien;
             return true;
         }
         previous = current;
@@ -114,13 +112,4 @@ LINKEDLISTPHUONGTIENREPOSITORY::getAll() const {
         result.push_back(current->data.get());
     }
     return result;
-}
-
-int LINKEDLISTPHUONGTIENREPOSITORY::getSoLuongPhuongTien() const {
-    return soLuongPhuongTien;
-}
-
-void LINKEDLISTPHUONGTIENREPOSITORY::setSoLuongPhuongTien(
-    const int& soLuongPhuongTienMoi) {
-    soLuongPhuongTien = soLuongPhuongTienMoi;
 }

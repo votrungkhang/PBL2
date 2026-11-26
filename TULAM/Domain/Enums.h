@@ -14,26 +14,4 @@ enum class TrangThaiChuyen {
     DA_HUY
 };
 
-enum class VaiTro {
-    ADMIN,
-    NHAN_VIEN,
-    KHACH_HANG
-};
 #endif
-
-
-// enum class LoaiBuuKien {
-//     CHUA_XAC_DINH,
-//     HOA_TOC,
-//     BINH_THUONG,
-//     NHANH
-// };
-
-// enum class TrangThaiBuuKien {
-//     CHO_XU_LY,
-//     DA_TIEP_NHAN,
-//     DANG_VAN_CHUYEN,
-//     DA_GIAO,
-//     GIAO_THAT_BAI,
-//     DA_HUY
-// };

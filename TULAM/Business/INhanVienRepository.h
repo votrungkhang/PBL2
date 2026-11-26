@@ -18,9 +18,6 @@ public:
         std::unique_ptr<NHANVIEN> nhanVien) = 0;
     virtual bool remove(const std::string& maNhanVien) = 0;
     virtual std::vector<const NHANVIEN*> getAll() const = 0;
-    virtual int getSoLuongNhanVien() const = 0;
-    virtual void setSoLuongNhanVien(
-        const int& soLuongNhanVienMoi) = 0;
 };
 
 #endif

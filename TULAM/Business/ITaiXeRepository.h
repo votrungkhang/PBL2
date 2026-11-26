@@ -18,8 +18,6 @@ public:
         std::unique_ptr<TAIXE> taiXe) = 0;
     virtual bool remove(const std::string& maTaiXe) = 0;
     virtual std::vector<const TAIXE*> getAll() const = 0;
-    virtual int getSoLuongTaiXe() const = 0;
-    virtual void setSoLuongTaiXe(const int& soLuongTaiXeMoi) = 0;
 };
 
 #endif

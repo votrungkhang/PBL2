@@ -138,6 +138,7 @@ KetQuaThemBuuKien BUUKIENSERVICE::themBuuKien(
     }
     ganThongTin(*buuKien, thongTin);
     buuKien->SetMaBuuKien(maMoi);
+    buuKien->tinhTongTienBuuKien();
 
     if (!repository.add(move(buuKien))) {
         return KetQuaThemBuuKien::LOI_LUU_TRU;
@@ -243,13 +244,5 @@ string BUUKIENSERVICE::layNgayHienTai() {
        << (current->tm_year + 1900);
 
     return ss.str();
-}
-
-int BUUKIENSERVICE::GetSoLuongBuuKienHomNay(){
-    return so_luong_buu_kien_hom_nay;
-}
-
-void BUUKIENSERVICE::SetSoLuongBuuKienHomNay(const int& slm){
-    so_luong_buu_kien_hom_nay=slm;
 }
 

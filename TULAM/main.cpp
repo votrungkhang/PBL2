@@ -3,17 +3,20 @@
 #include "./Business/NhanVienService.h"
 #include "./Business/TaiXeService.h"
 #include "./Business/PhuongTienService.h"
+#include "./Business/ChuyenXeService.h"
 #include "./DataAccess/LinkedListBuuKienRepository.h"
 #include "./DataAccess/LinkedListKhachHangRepository.h"
 #include "./DataAccess/LinkedListNhanVienRepository.h"
 #include "./DataAccess/LinkedListTaiXeRepository.h"
 #include "./DataAccess/LinkedListPhuongTienRepository.h"
+#include "./DataAccess/LinkedListChuyenXeRepository.h"
 #include "./Presentation/ConsoleUI.h"
 #include "./DataAccess/FileBuuKien.h"
 #include "./DataAccess/FileKhachHang.h"
 #include "./DataAccess/FileNhanVien.h"
 #include "./DataAccess/FileTaiXe.h"
 #include "./DataAccess/FilePhuongTien.h"
+#include "./DataAccess/FileChuyenXe.h"
 #include <iostream>
 
 int main(){
@@ -22,27 +25,36 @@ int main(){
     LINKEDLISTNHANVIENREPOSITORY nhanVienRepository;
     LINKEDLISTTAIXEREPOSITORY taiXeRepository;
     LINKEDLISTPHUONGTIENREPOSITORY phuongTienRepository;
+    LINKEDLISTCHUYENXEREPOSITORY chuyenXeRepository;
     const string duongDanFile = "data/databuukien.txt";
     const string duongDanFileKhachHang = "data/datakhachhang.txt";
     const string duongDanFileNhanVien = "data/datanhanvien.txt";
     const string duongDanFileTaiXe = "data/datataixe.txt";
     const string duongDanFilePhuongTien = "data/dataphuongtien.txt";
+    const string duongDanFileChuyenXe = "data/datachuyenxe.txt";
     FILEBUUKIEN fileBuuKien(duongDanFile);
     FILEKHACHHANG fileKhachHang(duongDanFileKhachHang);
     FILENHANVIEN fileNhanVien(duongDanFileNhanVien);
     FILETAIXE fileTaiXe(duongDanFileTaiXe);
     FILEPHUONGTIEN filePhuongTien(duongDanFilePhuongTien);
+    FILECHUYENXE fileChuyenXe(duongDanFileChuyenXe);
     BUUKIENSERVICE buuKienService(buuKienRepository);
     KHACHHANGSERVICE khachHangService(khachHangRepository);
     NHANVIENSERVICE nhanVienService(nhanVienRepository);
     TAIXESERVICE taiXeService(taiXeRepository);
     PHUONGTIENSERVICE phuongTienService(phuongTienRepository);
+    CHUYENXESERVICE chuyenXeService(chuyenXeRepository);
     CONSOLEUI GiaoDien(
         buuKienService, khachHangService, nhanVienService, taiXeService,
-        phuongTienService);
+        phuongTienService, chuyenXeService);
 
     if (!fileBuuKien.read(buuKienRepository)) {
         cerr << "Khong doc duoc file: " << duongDanFile
+             << "\nHay chay chuong trinh tu thu muc TULAM.\n";
+        return 1;
+    }
+    if (!fileChuyenXe.read(chuyenXeRepository, buuKienRepository)) {
+        cerr << "Khong doc duoc file: " << duongDanFileChuyenXe
              << "\nHay chay chuong trinh tu thu muc TULAM.\n";
         return 1;
     }
@@ -70,6 +82,11 @@ int main(){
     GiaoDien.run();
     if (!fileBuuKien.save(buuKienRepository)) {
         cerr << "Khong the luu file: " << duongDanFile << '\n';
+        return 1;
+    }
+    if (!fileChuyenXe.save(chuyenXeRepository)) {
+        cerr << "Khong the luu file: "
+             << duongDanFileChuyenXe << '\n';
         return 1;
     }
     if (!fileKhachHang.save(khachHangRepository)) {

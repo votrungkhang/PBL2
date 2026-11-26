@@ -2,9 +2,9 @@
 #define CHUYENXE_H
 
 #include <string>
+#include <vector>
 
-class IBUUKIENREPOSITORY;
-
+class BUUKIEN;
 class CHUYENXE {
 private:
     std::string ngay_van_chuyen;
@@ -13,7 +13,8 @@ private:
     std::string ma_tai_xe;
     std::string ma_phuong_tien;
     std::string trang_thai;
-    IBUUKIENREPOSITORY* ds_buu_kien;
+    std::string ma_chuyen;
+    std::vector<const BUUKIEN*> ds_buu_kien;
 
 public:
     CHUYENXE(
@@ -23,7 +24,7 @@ public:
         const std::string& ma_tai_xe = "",
         const std::string& ma_phuong_tien = "",
         const std::string& trang_thai = "",
-        IBUUKIENREPOSITORY* ds_buu_kien = nullptr);
+        const std::string& ma_chuyen = "");
 
     const std::string& GetNgayVanChuyen() const;
     void SetNgayVanChuyen(const std::string& ngayVanChuyenMoi);
@@ -43,8 +44,11 @@ public:
     const std::string& GetTrangThai() const;
     void SetTrangThai(const std::string& trangThaiMoi);
 
-    IBUUKIENREPOSITORY* GetDsBuuKien() const;
-    void SetDsBuuKien(IBUUKIENREPOSITORY& dsBuuKienMoi);
+    const std::string& GetMaChuyen() const;
+    void SetMaChuyen(const std::string& maChuyenMoi);
+
+    const std::vector<const BUUKIEN*>& GetDsBuuKien() const;
+    void SetDsBuuKien(const std::vector<const BUUKIEN*>& dsBuuKienMoi);
 };
 
 #endif

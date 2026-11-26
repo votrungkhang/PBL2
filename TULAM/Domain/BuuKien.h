@@ -98,6 +98,7 @@ public:
     double GetTongPhi() const;
     void SetTongPhi(const double& tongPhiMoi);
 
+    virtual void tinhTongTienBuuKien() = 0;
 };
 
 #endif

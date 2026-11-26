@@ -13,7 +13,6 @@ private:
 
     Node* head;
     Node* tail;
-    int soLuongBuuKien;
 public:
     LINKEDLISTBUUKIENREPOSITORY();
     ~LINKEDLISTBUUKIENREPOSITORY();
@@ -34,8 +33,6 @@ public:
     bool remove(const string& maBuuKien) override;
     vector<const BUUKIEN*> getAll() const override;
 
-    int getSoLuongBuuKien() const override;
-    void setSoLuongBuuKien(const int&) override;
 };
 
 #endif

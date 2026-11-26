@@ -6,7 +6,7 @@ LINKEDLISTBUUKIENREPOSITORY::Node::Node(unique_ptr<BUUKIEN> buuKien)
     : data(move(buuKien)), next(nullptr) {}
 
 LINKEDLISTBUUKIENREPOSITORY::LINKEDLISTBUUKIENREPOSITORY()
-    : head(nullptr), tail(nullptr),soLuongBuuKien(0) {}
+    : head(nullptr), tail(nullptr) {}
 
 LINKEDLISTBUUKIENREPOSITORY::~LINKEDLISTBUUKIENREPOSITORY() {
     while (head != nullptr) {
@@ -30,7 +30,6 @@ bool LINKEDLISTBUUKIENREPOSITORY::add( unique_ptr<BUUKIEN> buuKien) {
         tail = newNode;
     }
 
-    ++soLuongBuuKien;
     return true;
 }
 
@@ -98,7 +97,6 @@ bool LINKEDLISTBUUKIENREPOSITORY::remove(const string& maBuuKien) {
             }
 
             delete current;
-            --soLuongBuuKien;
             return true;
         }
         previous = current;
@@ -113,12 +111,4 @@ vector<const BUUKIEN*> LINKEDLISTBUUKIENREPOSITORY::getAll() const {
         result.push_back(current->data.get());
     }
     return result;
-}
-
-int LINKEDLISTBUUKIENREPOSITORY::getSoLuongBuuKien() const {
-    return soLuongBuuKien;
-}
-
-void LINKEDLISTBUUKIENREPOSITORY::setSoLuongBuuKien(const int& soLuongBKMoi){
-    soLuongBuuKien=soLuongBKMoi;
 }
